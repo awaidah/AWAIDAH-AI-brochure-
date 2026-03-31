@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>AWAIDAH AI — Editorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@300;400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4;margin:0}
+body{width:210mm;min-height:297mm;background:#050000;color:#f5f0f0;font-family:'Cairo',sans-serif;overflow:hidden;position:relative}
+
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,0,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,0,0.04) 1px,transparent 1px);background-size:30px 30px}
+.wrap{position:relative;z-index:2;padding:0}
+
+/* MEGA HEADER */
+.mega-header{background:#ff0000;padding:4mm 10mm 3mm;display:flex;justify-content:space-between;align-items:center}
+.mega-title{font-family:'Orbitron',monospace;font-size:26pt;font-weight:900;color:#000;letter-spacing:2px;line-height:1}
+.mega-right{text-align:left}
+.mega-count{font-family:'Orbitron',monospace;font-size:32pt;font-weight:900;color:#000;line-height:1}
+.mega-clbl{font-family:'Cairo',sans-serif;font-size:8pt;font-weight:700;color:#33000088;letter-spacing:1px}
+
+/* SUB HEADER */
+.sub-header{background:#1a0000;padding:2mm 10mm;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ff000044}
+.sub-ar{font-family:'Cairo',sans-serif;font-size:9pt;font-weight:600;color:#ff8888;letter-spacing:1px}
+.sub-en{font-family:'Share Tech Mono',monospace;font-size:6pt;color:#ff444466;letter-spacing:2px}
+
+/* CONTENT */
+.content{padding:5mm 10mm}
+
+.top-row{display:grid;grid-template-columns:2fr 3fr;gap:5mm;margin-bottom:5mm}
+.desc-block{border-left:3px solid #ff0000;padding-left:4mm}
+.desc-title{font-family:'Cairo',sans-serif;font-size:11pt;font-weight:900;color:#ff2222;margin-bottom:2mm}
+.desc-body{font-family:'Cairo',sans-serif;font-size:7pt;color:#ffcccc;line-height:1.7}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+.stat-box{border:1px solid #ff000055;padding:2mm;text-align:center}
+.stat-n{font-family:'Orbitron',monospace;font-size:16pt;font-weight:900;color:#ff2222;line-height:1}
+.stat-l{font-family:'Cairo',sans-serif;font-size:5.5pt;color:#ff666688}
+
+/* 6-column tool grid */
+.tools-section{margin-bottom:4mm}
+.ts-hdr{display:flex;align-items:center;gap:3mm;margin-bottom:2mm}
+.ts-num{font-family:'Orbitron',monospace;font-size:18pt;font-weight:900;color:#ff0000;opacity:0.3;line-height:1;width:10mm;text-align:center}
+.ts-title{font-family:'Cairo',sans-serif;font-size:10pt;font-weight:700;color:#ff5555;flex:1}
+.ts-line{flex:1;height:1px;background:linear-gradient(90deg,#ff000066,transparent)}
+.ts-cnt{font-family:'Share Tech Mono',monospace;font-size:6pt;color:#ff333355}
+.ts-tools{display:flex;flex-wrap:wrap;gap:1.5mm;padding-right:13mm}
+
+/* Tool chips with click expand */
+.ts-tool{
+  font-family:'Cairo',sans-serif;font-size:6.5pt;font-weight:400;
+  color:#ffe8e8;
+  padding:0.8mm 2mm;
+  border:1px solid #ff000033;
+  background:rgba(255,0,0,0.04);
+  cursor:pointer;
+  transition:all 0.2s ease;
+  position:relative;
+}
+.ts-tool::before{content:'◈ ';color:#ff000055;font-size:5pt}
+.ts-tool:hover{border-color:#ff000088;background:rgba(255,0,0,0.1);color:#fff}
+.ts-tool.active{
+  border-color:#ff0000;
+  background:rgba(255,0,0,0.15);
+  color:#fff;
+}
+
+/* Tool description box */
+.tool-desc-box{
+  display:none;
+  width:100%;
+  margin-top:1.5mm;
+  background:rgba(255,0,0,0.08);
+  border:1px solid #ff000055;
+  border-right:3px solid #ff0000;
+  padding:2mm 3mm;
+  font-family:'Cairo',sans-serif;
+  font-size:6.5pt;
+  color:#ffcccc;
+  line-height:1.7;
+  animation:fadeInDesc 0.2s ease;
+}
+.tool-desc-box.visible{display:block}
+.tool-desc-title{font-weight:700;color:#ff5555;margin-bottom:1mm}
+
+@keyframes fadeInDesc{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}
+
+/* TERMINAL */
+.terminal-block{
+  border:2px solid #ff0000;background:rgba(255,0,0,0.06);
+  padding:3mm 4mm;display:flex;align-items:center;gap:4mm;margin-bottom:4mm
+}
+.tb-big{font-family:'Orbitron',monospace;font-size:10pt;font-weight:900;color:#ff0000;white-space:nowrap}
+.tb-txt .tb-n{font-family:'Orbitron',monospace;font-size:8pt;font-weight:700;color:#ff3333}
+.tb-txt .tb-d{font-family:'Cairo',sans-serif;font-size:6.5pt;color:#ffaaaa;margin-top:1mm;line-height:1.6}
+
+/* FOOTER */
+.footer{background:#ff0000;padding:2mm 10mm;display:flex;justify-content:space-between;align-items:center}
+.f-l,.f-r{font-family:'Share Tech Mono',monospace;font-size:6pt;color:#00000088;letter-spacing:1px}
+.f-c{font-family:'Orbitron',monospace;font-size:7pt;font-weight:700;color:#000}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+
+<div class="mega-header">
+  <div>
+    <div class="mega-title">AWAIDAH AI</div>
+    <div style="font-family:'Cairo',sans-serif;font-size:9pt;font-weight:600;color:#33000099">// SECURITY HUB — منصة الأمن السيبراني</div>
+  </div>
+  <div class="mega-right">
+    <div>
+      <div class="mega-count">61</div>
+      <div class="mega-clbl">SECURITY TOOLS</div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-header">
+  <div class="sub-ar">منصة أمن سيبراني تعليمية متكاملة بالذكاء الاصطناعي — 6 وحدات تغطي كل جوانب الأمن</div>
+  <div class="sub-en">POWERED BY GOOGLE GEMINI AI</div>
+</div>
+
+<div class="content">
+
+  <div class="top-row">
+    <div class="desc-block">
+      <div class="desc-title">ما هو AWAIDAH AI؟</div>
+      <div class="desc-body">
+        منصة ذكاء اصطناعي متخصصة في الأمن السيبراني تجمع <strong style="color:#ff6666">61 أداة متخصصة</strong> في مكان واحد. من تحليل الثغرات وكشف التسريبات إلى توليد التقارير الاحترافية وتدريب فرق الأمن. تعمل بشكل محلي + Gemini AI لتحليل عميق ودقيق.
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-n">61</div><div class="stat-l">أداة أمنية</div></div>
+      <div class="stat-box"><div class="stat-n">6</div><div class="stat-l">وحدات رئيسية</div></div>
+      <div class="stat-box"><div class="stat-n">18+</div><div class="stat-l">دالة محلية</div></div>
+      <div class="stat-box"><div class="stat-n">38+</div><div class="stat-l">قاعدة تسريبات</div></div>
+    </div>
+  </div>
+
+  <!-- MODULE 1 -->
+  <div class="tools-section">
+    <div class="ts-hdr"><div class="ts-num">01</div><div class="ts-title">التحليل الأمني</div><div class="ts-line"></div><div class="ts-cnt">10 أدوات</div></div>
+    <div class="ts-tools" id="mod1">
+      <span class="ts-tool" data-desc="يحلل الكود البرمجي بحثاً عن ثغرات أمنية مثل SQL Injection وXSS وتسريب البيانات، مع تقديم توصيات الإصلاح.">محلل الكود الأمني</span>
+      <span class="ts-tool" data-desc="يفحص الروابط المشبوهة ويكشف محاولات التصيد والتوجيهات الخبيثة قبل النقر عليها.">محلل الروابط المشبوهة</span>
+      <span class="ts-tool" data-desc="يستخرج ويحلل بيانات Metadata المخفية في الملفات والصور والوثائق للكشف عن معلومات حساسة.">محلل Metadata</span>
+      <span class="ts-tool" data-desc="يحلل قيم Hash ويتحقق من سلامة الملفات ويكشف التلاعب باستخدام خوارزميات MD5 وSHA.">محلل Hash</span>
+      <span class="ts-tool" data-desc="يفكك ويحلل رموز JWT للتحقق من الصلاحية والكشف عن الثغرات في آليات المصادقة.">محلل JWT</span>
+      <span class="ts-tool" data-desc="يراجع HTTP Headers للتحقق من وجود إعدادات الأمان الضرورية مثل HSTS وCSP وX-Frame-Options.">محلل HTTP Headers</span>
+      <span class="ts-tool" data-desc="يقيّم أمان واجهات برمجة التطبيقات ويكشف نقاط الضعف في المصادقة والتفويض وتحقق المدخلات.">محلل API Security</span>
+      <span class="ts-tool" data-desc="يفحص شهادات SSL/TLS ويكشف الإعدادات الضعيفة والخوارزميات القديمة وانتهاء الصلاحية.">فاحص SSL/TLS</span>
+      <span class="ts-tool" data-desc="يحلل إعدادات Cookies ويتحقق من وجود علامات Secure وHttpOnly وSameSite لمنع الاختطاف.">محلل الـ Cookies</span>
+      <span class="ts-tool" data-desc="يفحص سجلات DNS ويكشف إعدادات خاطئة وهجمات تسميم DNS وانتهاكات SPF/DKIM.">فاحص DNS</span>
+    </div>
+    <div class="tool-desc-box" id="desc-mod1"><span class="tool-desc-title"></span><span class="tool-desc-text"></span></div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div class="tools-section">
+    <div class="ts-hdr"><div class="ts-num">02</div><div class="ts-title">الكشف والحماية</div><div class="ts-line"></div><div class="ts-cnt">10 أدوات</div></div>
+    <div class="ts-tools" id="mod2">
+      <span class="ts-tool" data-desc="يكشف رسائل التصيد الإلكتروني ومواقع الاحتيال من خلال تحليل الأنماط والمحتوى والروابط المشبوهة.">كاشف التصيّد</span>
+      <span class="ts-tool" data-desc="يبحث في قواعد بيانات التسريبات للتحقق من تعرض بريدك الإلكتروني أو كلمات مرورك للاختراق.">كاشف التسريبات</span>
+      <span class="ts-tool" data-desc="يحلل سلوك البرمجيات الخبيثة ويصنف التهديدات ويقدم تقرير تفصيلي عن مؤشرات الاختراق IOC.">محلل البرمجيات الخبيثة</span>
+      <span class="ts-tool" data-desc="يصنف البيانات الحساسة مثل أرقام البطاقات والهويات والمعلومات الطبية ويقترح مستوى الحماية المناسب.">مصنّف البيانات الحساسة</span>
+      <span class="ts-tool" data-desc="يكشف مخالفات اللائحة الأوروبية لحماية البيانات GDPR في الأنظمة والتطبيقات ويقترح الإصلاحات.">كاشف مخالفات GDPR</span>
+      <span class="ts-tool" data-desc="يقيّم أمان حاويات Docker ويكشف الإعدادات الخاطئة والصور الضعيفة والامتيازات الزائدة.">مقيّم أمان Docker</span>
+      <span class="ts-tool" data-desc="يفحص إعدادات الأمان العامة في الأنظمة والخوادم ويقارنها بأفضل الممارسات والمعايير الدولية.">فاحص إعدادات الأمان</span>
+      <span class="ts-tool" data-desc="يقيّم أمان شبكات Wi-Fi ويكشف بروتوكولات التشفير الضعيفة وهجمات الاعتراض المحتملة.">مقيّم أمان Wi-Fi</span>
+      <span class="ts-tool" data-desc="يدقق إعدادات الخصوصية في التطبيقات والأنظمة ويحدد البيانات المشاركة دون علم المستخدم.">مدقق الخصوصية</span>
+      <span class="ts-tool" data-desc="يقيّم مستوى أمان التطبيقات شاملاً المصادقة والتفويض وحماية البيانات والتشفير.">مقيّم أمان التطبيقات</span>
+    </div>
+    <div class="tool-desc-box" id="desc-mod2"><span class="tool-desc-title"></span><span class="tool-desc-text"></span></div>
+  </div>
+
+  <!-- MODULE 3 -->
+  <div class="tools-section">
+    <div class="ts-hdr"><div class="ts-num">03</div><div class="ts-title">التقارير والوثائق</div><div class="ts-line"></div><div class="ts-cnt">10 أدوات</div></div>
+    <div class="ts-tools" id="mod3">
+      <span class="ts-tool" data-desc="يولّد تقارير احترافية للحوادث الأمنية تشمل التسلسل الزمني والتأثير والإجراءات المتخذة والتوصيات.">مولّد تقارير الحوادث</span>
+      <span class="ts-tool" data-desc="يُنشئ قوائم تحقق أمنية مخصصة للمشاريع والأنظمة لضمان تطبيق جميع ضوابط الأمان المطلوبة.">مولّد Security Checklist</span>
+      <span class="ts-tool" data-desc="يصيغ سياسات الأمان المؤسسية بلغة واضحة تغطي الاستخدام المقبول والوصول والتعامل مع البيانات.">مولّد سياسات الأمان</span>
+      <span class="ts-tool" data-desc="يُعدّ وثائق أمنية شاملة للأنظمة والتطبيقات تشمل الهندسة الأمنية وآليات الحماية المطبقة.">مولّد وثائق الأمان</span>
+      <span class="ts-tool" data-desc="يبني خطط الاستجابة للحوادث الأمنية مع تحديد الأدوار والإجراءات ومسارات التصعيد.">مولّد Incident Response Plan</span>
+      <span class="ts-tool" data-desc="يولّد قواعد Firewall المناسبة بناءً على متطلبات الشبكة وسياسات الأمان المحددة.">مولّد قواعد Firewall</span>
+      <span class="ts-tool" data-desc="يُنشئ تقارير اختبار الاختراق الاحترافية بالتنسيق المعياري تشمل الثغرات والمخاطر والتوصيات.">مولّد تقرير Pentest</span>
+      <span class="ts-tool" data-desc="يضع خطط استمرارية الأعمال وخطط التعافي من الكوارث لضمان عمل الأنظمة الحيوية.">مولّد خطة الاستمرارية</span>
+      <span class="ts-tool" data-desc="يحلل ويقيّم المخاطر الأمنية للمشاريع التقنية مع تحديد مستوى الخطر واحتمالية التأثير.">مقيّم مخاطر المشاريع</span>
+      <span class="ts-tool" data-desc="يصمم بنية Zero Trust المخصصة للمؤسسة مع خارطة طريق التنفيذ ومتطلبات الأمان.">مولّد Zero Trust Architecture</span>
+    </div>
+    <div class="tool-desc-box" id="desc-mod3"><span class="tool-desc-title"></span><span class="tool-desc-text"></span></div>
+  </div>
+
+  <!-- MODULE 4 -->
+  <div class="tools-section">
+    <div class="ts-hdr"><div class="ts-num">04</div><div class="ts-title">التعليم والتدريب</div><div class="ts-line"></div><div class="ts-cnt">11 أداة</div></div>
+    <div class="ts-tools" id="mod4">
+      <span class="ts-tool" data-desc="موسوعة شاملة للثغرات الأمنية مع شرح آليات الاستغلال وطرق الحماية والأمثلة العملية.">موسوعة الثغرات</span>
+      <span class="ts-tool" data-desc="يترجم المصطلحات التقنية الأمنية بين العربية والإنجليزية مع شرح مفصل للسياق والاستخدام.">مترجم المصطلحات الأمنية</span>
+      <span class="ts-tool" data-desc="يشرح بروتوكولات الشبكة مثل TCP/IP وHTTP وDNS بأسلوب مبسط مع توضيح الجوانب الأمنية.">شارح بروتوكولات الشبكة</span>
+      <span class="ts-tool" data-desc="يتيح البحث والتحليل في قاعدة بيانات CVE للتعرف على الثغرات المعروفة وتقييم مستوى خطورتها.">مختبر CVE</span>
+      <span class="ts-tool" data-desc="يشرح خوارزميات التشفير المختلفة كـ AES وRSA وECC مع مقارنة نقاط القوة والضعف لكل منها.">شارح التشفير</span>
+      <span class="ts-tool" data-desc="يوضح كيفية عمل هجمات الشبكات مثل MITM وDDoS وARP Poisoning بأسلوب تعليمي لتعزيز الدفاع.">موضح هجمات الشبكات</span>
+      <span class="ts-tool" data-desc="يختبر مستوى الوعي الأمني للمستخدمين والموظفين من خلال سيناريوهات واقعية وأسئلة تقييمية.">اختبار الوعي الأمني</span>
+      <span class="ts-tool" data-desc="يولّد أسئلة تدريبية لشهادات الأمن مثل CISSP وCEH وCompTIA Security+ بمستويات متدرجة.">مولّد أسئلة الشهادات</span>
+      <span class="ts-tool" data-desc="لوحة تحديات أمنية CTF تقدم مسائل عملية في التشفير والهندسة العكسية واستغلال الثغرات.">لوحة تحديات CTF</span>
+      <span class="ts-tool" data-desc="يرسم مسار تعلم مخصص في الأمن السيبراني بناءً على المستوى الحالي والأهداف المهنية.">مسار تعلم الأمن</span>
+      <span class="ts-tool" data-desc="يشرح منهجيات اختبار الاختراق الاحترافية مثل OWASP وPTES والأدوات المستخدمة في كل مرحلة.">منهجية Pentest الاحترافية</span>
+    </div>
+    <div class="tool-desc-box" id="desc-mod4"><span class="tool-desc-title"></span><span class="tool-desc-text"></span></div>
+  </div>
+
+  <!-- MODULE 5 -->
+  <div class="tools-section">
+    <div class="ts-hdr"><div class="ts-num">05</div><div class="ts-title">البنية والإعدادات</div><div class="ts-line"></div><div class="ts-cnt">10 أدوات</div></div>
+    <div class="ts-tools" id="mod5">
+      <span class="ts-tool" data-desc="يفحص إعدادات الخدمات السحابية AWS وAzure وGCP ويكشف الثغرات والأذونات المفرطة.">فاحص إعدادات السحابة</span>
+      <span class="ts-tool" data-desc="يقيّم مدى الامتثال لمعايير ISO 27001 وNIST وPCI-DSS ويحدد الفجوات والإجراءات المطلوبة.">مقيّم امتثال المعايير</span>
+      <span class="ts-tool" data-desc="يدقق عقود خدمات السحابة والبرمجيات للتأكد من وجود بنود الأمان وحماية البيانات الكافية.">مدقق عقود الخدمات</span>
+      <span class="ts-tool" data-desc="يصمم بنية الشبكة الآمنة مع تقسيم VLAN وإعدادات Firewall ونقاط التفتيش الأمنية.">مصمم بنية الشبكة الآمنة</span>
+      <span class="ts-tool" data-desc="يفحص قوة خوارزميات التشفير المستخدمة ويحدد الخوارزميات الضعيفة ويوصي بالبدائل الأكثر أماناً.">فاحص قوة التشفير</span>
+      <span class="ts-tool" data-desc="يحلل سجلات النظام والخوادم للكشف عن الأنماط الغريبة ومؤشرات الاختراق والأنشطة المشبوهة.">محلل سجلات النظام</span>
+      <span class="ts-tool" data-desc="يولّد كلمات مرور قوية وعشوائية مع تقييم قوة الكلمات الموجودة وتقديم توصيات للتحسين.">مولّد كلمات مرور ذكي</span>
+      <span class="ts-tool" data-desc="يدير دورة حياة مفاتيح التشفير من الإنشاء إلى التدوير والإلغاء مع الالتزام بأفضل الممارسات.">مدير مفاتيح التشفير</span>
+      <span class="ts-tool" data-desc="يرسم خريطة لسطح الهجوم الكامل للمؤسسة ويحدد نقاط الدخول المحتملة ومناطق الخطر العالية.">مخطط سطح الهجوم</span>
+      <span class="ts-tool" data-desc="يقارن أدوات الأمن المختلفة بناءً على الميزات والتكلفة والأداء لمساعدتك في اتخاذ القرار الصحيح.">مقارنة أدوات الأمن</span>
+    </div>
+    <div class="tool-desc-box" id="desc-mod5"><span class="tool-desc-title"></span><span class="tool-desc-text"></span></div>
+  </div>
+
+  <!-- MODULE 6 -->
+  <div class="tools-section">
+    <div class="ts-hdr"><div class="ts-num">06</div><div class="ts-title">الاستخبارات والتوعية</div><div class="ts-line"></div><div class="ts-cnt">10 أدوات</div></div>
+    <div class="ts-tools" id="mod6">
+      <span class="ts-tool" data-desc="يتابع ويعرض آخر أخبار الأمن السيبراني العالمية والإقليمية مع تحليل التأثير والتوصيات.">أخبار الأمن السيبراني</span>
+      <span class="ts-tool" data-desc="يعرض إحصاءات الأمن العالمية وتقارير التهديدات من كبرى شركات الأمن والمنظمات الدولية.">إحصاءات الأمن العالمية</span>
+      <span class="ts-tool" data-desc="يعرض خريطة تفاعلية للتهديدات والهجمات السيبرانية الجارية حول العالم في الوقت الفعلي.">خريطة التهديدات</span>
+      <span class="ts-tool" data-desc="يشرح أساليب الهندسة الاجتماعية وكيفية التعرف عليها والحماية منها بسيناريوهات واقعية.">الهندسة الاجتماعية</span>
+      <span class="ts-tool" data-desc="يحاكي هجمات سلسلة التوريد لتوضيح المخاطر وكيف يمكن للمهاجمين استغلال نقاط الضعف في الموردين.">محاكي هجمات Supply Chain</span>
+      <span class="ts-tool" data-desc="يحاكي سيناريوهات صنع قرار الأمن السيبراني لتدريب المختصين على الاستجابة تحت الضغط.">محاكي قرارات الأمن</span>
+      <span class="ts-tool" data-desc="يختبر مستوى وعي الموظفين بمحاكاة هجمات التصيد والهندسة الاجتماعية وتقديم تقرير تفصيلي.">محاكي اختبار الوعي</span>
+      <span class="ts-tool" data-desc="يقيّم أمان تطبيقات iOS وAndroid ويكشف الأذونات الزائدة وتخزين البيانات غير الآمن والاتصالات المكشوفة.">مقيّم أمان التطبيقات المحمولة</span>
+      <span class="ts-tool" data-desc="يدعم عمليات التحقيق الجنائي الرقمي من خلال تحليل الأدلة الرقمية واستخراج المعلومات وبناء الجدول الزمني.">محلل التحقيق الجنائي الرقمي</span>
+      <span class="ts-tool" data-desc="يقيّم أمان إعدادات الخدمات السحابية بشكل شامل ويقارنها بمعايير CIS Benchmarks وأفضل الممارسات.">مقيّم أمان الإعدادات السحابية</span>
+    </div>
+    <div class="tool-desc-box" id="desc-mod6"><span class="tool-desc-title"></span><span class="tool-desc-text"></span></div>
+  </div>
+
+  <div class="terminal-block">
+    <div class="tb-big">[ T7 ]<br>TERMINAL</div>
+    <div class="tb-txt">
+      <div class="tb-n">RED TEAM TERMINAL — وضع المحادثة الحرة</div>
+      <div class="tb-d">محادثة مباشرة مع Awaidah AI بشخصيتها الكاملة كباحث أمني متقدم — اسأل عن أي مفهوم أمني وستحصل على شرح منهجي متكامل بأسلوب عقلية المهاجم لتعزيز الدفاع</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="f-l">للاستخدام التعليمي والبحثي</div>
+  <div class="f-c">AWAIDAH AI // SECURITY HUB v6.0</div>
+  <div class="f-r">awaidah.streamlit.app</div>
+</div>
+
+</div>
+
+<script>
+// Tool click expand
+document.querySelectorAll('.tools-section').forEach(section => {
+  const tools = section.querySelectorAll('.ts-tool');
+  const descBox = section.querySelector('.tool-desc-box');
+  const descTitle = descBox.querySelector('.tool-desc-title');
+  const descText = descBox.querySelector('.tool-desc-text');
+  let activeTool = null;
+
+  tools.forEach(tool => {
+    tool.addEventListener('click', function() {
+      if (activeTool === this) {
+        // Toggle off
+        this.classList.remove('active');
+        descBox.classList.remove('visible');
+        activeTool = null;
+      } else {
+        if (activeTool) activeTool.classList.remove('active');
+        this.classList.add('active');
+        descTitle.textContent = this.textContent.replace('◈ ', '') + ' — ';
+        descText.textContent = this.dataset.desc;
+        descBox.classList.add('visible');
+        activeTool = this;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
